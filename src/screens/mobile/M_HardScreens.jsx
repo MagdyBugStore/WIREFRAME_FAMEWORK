@@ -1,402 +1,518 @@
 import React from 'react';
-import { MobileNavbar, MobileNavbarUser, MobileFooter, MobileStickyBar, MobileFilterFAB, MobileStepDots, MobileWA, MobileLiveChat, MobileFilterDrawer } from '../../components/web/MobileFrame';
+import {
+  MobileNavbar,
+  MobileFooter,
+} from '../../components/web/MobileFrame';
 
 /* ════════════════════════════════════════════════════
-   M01 — الصفحة الرئيسية (Mobile)
+   SHARED MOBILE COMPONENTS
 ════════════════════════════════════════════════════ */
-export function M01_HomePage() {
+
+function MobileStatusBar() {
   return (
-    <div style={{ background: 'var(--g100)' }}>
-      <MobileNavbar />
-
-      {/* Hero — compact */}
-      <div style={{ height: 200, background: 'var(--g300)', position: 'relative' }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(26,26,24,.75), transparent)' }} />
-        <div style={{ position: 'absolute', bottom: 0, padding: '0 16px 16px' }}>
-          <div style={{ fontSize: 20, fontWeight: 600, color: '#fff', marginBottom: 4 }}>اكتشف مصر</div>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'rgba(255,255,255,.7)' }}>رحلات · عمرة · نايل كروز · فنادق · طيران</div>
-        </div>
-        <div style={{ position: 'absolute', top: 12, right: 12, fontFamily: 'var(--mono)', fontSize: 8, color: 'rgba(255,255,255,.5)', letterSpacing: '.06em' }}>HERO BANNER</div>
+    <div className="sb">
+      <div className="sb-time">9:41</div>
+      <div className="sb-icons">
+        <div className="sb-dot sm" />
+        <div className="sb-dot sm" />
+        <div className="sb-dot" />
       </div>
-
-      {/* Search — stacked vertically */}
-      <div style={{ margin: '14px 14px 0', background: '#fff', borderRadius: 12, border: '1.5px solid var(--g200)', overflow: 'hidden' }}>
-        {[['الوجهة', 'شرم الشيخ...', '110px'], ['التاريخ', 'اختر التاريخ', '90px'], ['المسافرون', '2 بالغ', '70px'], ['الميزانية', 'الحد الأقصى', '80px']].map(([lbl, ph, w], i) => (
-          <div key={i} style={{ padding: '10px 14px', borderBottom: i < 3 ? '1px solid var(--g100)' : 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g400)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{lbl}</div>
-            <div style={{ height: 10, background: 'var(--g200)', borderRadius: 4, width: w }} />
-          </div>
-        ))}
-        <div style={{ padding: '12px 14px', background: 'var(--g800)', textAlign: 'center', fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600, color: '#fff' }}>🔍 بحث</div>
-      </div>
-
-      {/* Category chips — horizontal scroll */}
-      <div style={{ padding: '14px 0 8px', overflow: 'hidden' }}>
-        <div style={{ display: 'flex', gap: 8, padding: '0 14px' }}>
-          {['الكل', 'ترفيهية', 'دينية', 'ثقافية', 'نايل كروز', 'شهر عسل', 'طيران', 'فنادق'].map((c, i) => (
-            <div key={i} style={{ flexShrink: 0, padding: '6px 12px', borderRadius: 20, border: '1.5px solid', borderColor: i === 0 ? 'var(--g800)' : 'var(--g300)', background: i === 0 ? 'var(--g800)' : '#fff', fontFamily: 'var(--mono)', fontSize: 10, color: i === 0 ? '#fff' : 'var(--g600)' }}>{c}</div>
-          ))}
-        </div>
-      </div>
-
-      {/* Destinations — 2-col grid */}
-      <div style={{ padding: '8px 14px 16px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
-          <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--g800)' }}>الوجهات</div>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)', textDecoration: 'underline' }}>عرض الكل</div>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-          {[['شرم الشيخ', '12 رحلة'], ['الغردقة', '8 رحلات'], ['الأقصر', '5 رحلات'], ['أسوان', '4 رحلات']].map(([n, c], i) => (
-            <div key={i} style={{ height: 80, background: 'var(--g200)', borderRadius: 10, position: 'relative', border: '1px solid var(--g300)' }}>
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(20,20,18,.7), transparent)', borderRadius: 10 }} />
-              <div style={{ position: 'absolute', bottom: 7, right: 8 }}>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#fff' }}>{n}</div>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'rgba(255,255,255,.7)' }}>{c}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Featured packages — single column */}
-      <div style={{ padding: '0 14px 16px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
-          <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--g800)' }}>البرامج المميزة</div>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)', textDecoration: 'underline' }}>عرض الكل</div>
-        </div>
-        {[['رحلة شرم الشيخ الفاخرة', '8,500 ج', 'ترفيهية'], ['برنامج عمرة رمضان', '35,000 ج', 'دينية'], ['نايل كروز الأقصر وأسوان', '12,000 ج', 'نايل كروز']].map(([name, price, type], i) => (
-          <div key={i} style={{ background: '#fff', borderRadius: 12, border: '1.5px solid var(--g200)', overflow: 'hidden', marginBottom: 10 }}>
-            <div style={{ height: 110, background: 'var(--g200)', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontFamily: 'var(--mono)', color: 'var(--g500)' }}>
-              [صورة الرحلة]
-              <div style={{ position: 'absolute', top: 8, right: 8, background: 'var(--g800)', color: '#fff', fontFamily: 'var(--mono)', fontSize: 8, padding: '2px 8px', borderRadius: 12 }}>{type}</div>
-            </div>
-            <div style={{ padding: '10px 12px' }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--g800)', marginBottom: 4 }}>{name}</div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--g400)' }}>يبدأ من</div>
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 15, fontWeight: 700, color: 'var(--g800)' }}>{price}</div>
-                </div>
-                <div style={{ padding: '7px 14px', background: 'var(--g800)', borderRadius: 8, fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 600, color: '#fff' }}>احجز الآن</div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Blog preview — 2 col */}
-      <div style={{ padding: '0 14px 16px' }}>
-        <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--g800)', marginBottom: 10 }}>مدونة السفر</div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-          {['دليلك للعمرة', 'أجمل شواطئ شرم'].map((t, i) => (
-            <div key={i} style={{ background: '#fff', borderRadius: 10, border: '1px solid var(--g200)', overflow: 'hidden' }}>
-              <div style={{ height: 70, background: 'var(--g200)' }} />
-              <div style={{ padding: '8px 10px' }}>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--g500)', marginBottom: 3 }}>سياحة دينية</div>
-                <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--g800)', lineHeight: 1.3 }}>{t}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <MobileFooter />
-      <MobileLiveChat state="closed" />
     </div>
   );
 }
 
-/* ════════════════════════════════════════════════════
-   M02 — البحث ونتائج البحث (Mobile)
-════════════════════════════════════════════════════ */
-export function M02_SearchResults() {
+function MobileAppHeader({ showBack = false, title = '' }) {
   return (
-    <div style={{ background: 'var(--g100)' }}>
-      <MobileNavbar />
-
-      {/* Search recap bar */}
-      <div style={{ background: '#fff', padding: '10px 14px', borderBottom: '1.5px solid var(--g200)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--g800)' }}>شرم الشيخ</div>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)' }}>15 مارس · 2 مسافر · كل الأنواع</div>
-        </div>
-        <div style={{ padding: '6px 12px', border: '1.5px solid var(--g300)', borderRadius: 8, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g600)' }}>تعديل</div>
-      </div>
-
-      {/* Sort chips */}
-      <div style={{ padding: '10px 14px', overflow: 'hidden' }}>
-        <div style={{ display: 'flex', gap: 6 }}>
-          {['الأكثر حجزاً', 'السعر ↑', 'التقييم', 'المدة'].map((s, i) => (
-            <div key={i} style={{ flexShrink: 0, padding: '5px 10px', borderRadius: 20, border: '1.5px solid', borderColor: i === 0 ? 'var(--g800)' : 'var(--g300)', background: i === 0 ? 'var(--g800)' : '#fff', fontFamily: 'var(--mono)', fontSize: 10, color: i === 0 ? '#fff' : 'var(--g500)' }}>{s}</div>
-          ))}
-        </div>
-      </div>
-
-      {/* Results count */}
-      <div style={{ padding: '0 14px 8px', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)' }}>37 رحلة متاحة</div>
-
-      {/* Result cards — single column */}
-      <div style={{ padding: '0 14px 16px' }}>
-        {[
-          { name: 'رحلة شرم الشيخ الفاخرة', price: '8,500 ج', days: '5 أيام', type: 'ترفيهية', rating: '5.0' },
-          { name: 'برنامج عمرة رمضان', price: '35,000 ج', days: '10 أيام', type: 'دينية', rating: '5.0' },
-          { name: 'نايل كروز الأقصر وأسوان', price: '12,000 ج', days: '7 أيام', type: 'نايل كروز', rating: '4.8' },
-          { name: 'شهر عسل دهب', price: '9,800 ج', days: '6 أيام', type: 'شهر عسل', rating: '4.9' },
-        ].map((t, i) => (
-          <div key={i} style={{ background: '#fff', borderRadius: 12, border: '1.5px solid var(--g200)', overflow: 'hidden', marginBottom: 10, display: 'flex' }}>
-            <div style={{ width: 90, background: 'var(--g200)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 8, fontFamily: 'var(--mono)', color: 'var(--g400)', position: 'relative' }}>
-              [صورة]
-              <div style={{ position: 'absolute', top: 6, right: 6, background: 'var(--g800)', color: '#fff', fontFamily: 'var(--mono)', fontSize: 7, padding: '1px 5px', borderRadius: 8 }}>{t.type}</div>
-            </div>
-            <div style={{ flex: 1, padding: '10px 12px' }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--g800)', marginBottom: 3 }}>{t.name}</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                <div style={{ display: 'flex', gap: 2 }}>{[...Array(5)].map((_, si) => <div key={si} style={{ width: 7, height: 7, background: 'var(--g600)', borderRadius: 1 }} />)}</div>
-                <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g500)' }}>{t.rating}</span>
-                <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g400)' }}>{t.days}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 14, fontWeight: 700, color: 'var(--g800)' }}>{t.price}</div>
-                <div style={{ padding: '6px 10px', background: 'var(--g800)', borderRadius: 7, fontFamily: 'var(--mono)', fontSize: 9, fontWeight: 600, color: '#fff' }}>تفاصيل</div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Filter FAB */}
-      <MobileFilterFAB label="فلاتر البحث" count={2} />
-      {/* Filter drawer — shown when FAB tapped */}
-      <MobileFilterDrawer type="tours" />
-      <MobileLiveChat state="closed" />
-    </div>
-  );
-}
-
-/* ════════════════════════════════════════════════════
-   M03 — تفاصيل الرحلة (Mobile)
-════════════════════════════════════════════════════ */
-export function M03_TourDetail() {
-  return (
-    <div style={{ background: '#fff' }}>
-      <MobileNavbarUser showBack />
-
-      {/* Gallery — full width */}
-      <div style={{ position: 'relative' }}>
-        <div style={{ height: 220, background: 'var(--g200)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g500)' }}>[صورة الرحلة الرئيسية]</div>
-        <div style={{ position: 'absolute', bottom: 10, right: '50%', transform: 'translateX(50%)', display: 'flex', gap: 4 }}>
-          {[0,1,2,3,4].map(i => <div key={i} style={{ width: i === 0 ? 16 : 5, height: 5, borderRadius: i === 0 ? 3 : '50%', background: i === 0 ? '#fff' : 'rgba(255,255,255,.5)' }} />)}
-        </div>
-        <div style={{ position: 'absolute', top: 8, right: 8, background: 'rgba(255,255,255,.9)', padding: '3px 8px', borderRadius: 8, fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--g600)', border: '1px solid var(--g300)' }}>♡ مفضلة</div>
-      </div>
-
-      {/* Title + badges */}
-      <div style={{ padding: '14px 14px 0' }}>
-        <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
-          <div style={{ background: 'var(--g800)', color: '#fff', fontFamily: 'var(--mono)', fontSize: 9, padding: '2px 10px', borderRadius: 12 }}>ترفيهية</div>
-          <div style={{ background: 'var(--g100)', color: 'var(--g600)', fontFamily: 'var(--mono)', fontSize: 9, padding: '2px 10px', borderRadius: 12, border: '1px solid var(--g200)' }}>5 أيام</div>
-        </div>
-        <div style={{ fontSize: 17, fontWeight: 600, color: 'var(--g800)', marginBottom: 6, lineHeight: 1.3 }}>رحلة شرم الشيخ الفاخرة — فندق 5 نجوم</div>
+    <div style={{
+      background: 'var(--g900)',
+      padding: '0 16px',
+      height: 52,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexShrink: 0,
+      gap: 10,
+    }}>
+      {showBack ? (
+        <div style={{
+          width: 32, height: 32, borderRadius: 8,
+          background: 'rgba(255,255,255,.1)',
+          border: '1px solid rgba(255,255,255,.1)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontFamily: 'var(--mono)', fontSize: 13, color: '#fff', flexShrink: 0,
+        }}>←</div>
+      ) : (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={{ display: 'flex', gap: 2 }}>{[...Array(5)].map((_, i) => <div key={i} style={{ width: 9, height: 9, background: 'var(--g700)', borderRadius: 2 }} />)}</div>
-          <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)' }}>5.0 (48 تقييم)</span>
-          <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)' }}>📍 شرم الشيخ</span>
+          <div style={{
+            width: 28, height: 28, borderRadius: 8,
+            background: 'rgba(255,255,255,.1)',
+            border: '1px solid rgba(255,255,255,.12)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 13,
+          }}>☪</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: '#fff' }}>القيم الإسلامية</div>
         </div>
-      </div>
+      )}
 
-      {/* Tabs — horizontal scroll */}
-      <div style={{ display: 'flex', borderBottom: '2px solid var(--g200)', marginTop: 14, overflow: 'hidden' }}>
-        {['الوصف', 'البرنامج', 'السعر يشمل', 'الشروط', 'التقييمات'].map((t, i) => (
-          <div key={i} style={{ padding: '10px 14px', fontFamily: 'var(--mono)', fontSize: 10, color: i === 0 ? 'var(--g800)' : 'var(--g400)', fontWeight: i === 0 ? 600 : 400, borderBottom: i === 0 ? '2px solid var(--g800)' : '2px solid transparent', marginBottom: -2, whiteSpace: 'nowrap', flexShrink: 0 }}>{t}</div>
-        ))}
-      </div>
+      {title && (
+        <div style={{
+          fontFamily: 'var(--sans)', fontSize: 13, fontWeight: 600,
+          color: '#fff', flex: 1, textAlign: 'center',
+        }}>{title}</div>
+      )}
 
-      {/* Description */}
-      <div style={{ padding: '14px 14px' }}>
-        <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--g800)', marginBottom: 8 }}>عن الرحلة</div>
-        {[100, 90, 85, 95, 70].map((w, i) => <div key={i} style={{ height: 8, background: 'var(--g200)', borderRadius: 4, marginBottom: 6, width: `${w}%` }} />)}
-      </div>
-
-      {/* Day by day preview */}
-      <div style={{ padding: '0 14px 14px' }}>
-        <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--g800)', marginBottom: 10 }}>البرنامج اليومي</div>
-        {[['1', 'يوم الوصول'], ['2', 'جولة خليج العقبة'], ['3', 'رسان الزجاجي']].map(([n, t], i) => (
-          <div key={i} style={{ display: 'flex', gap: 10, padding: '10px 0', borderBottom: '1px solid var(--g100)' }}>
-            <div style={{ width: 32, height: 32, borderRadius: '50%', border: '2px solid var(--g300)', background: 'var(--g100)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 600, color: 'var(--g600)', flexShrink: 0 }}>{n}</div>
-            <div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--g800)', marginBottom: 4 }}>{t}</div>
-              <div style={{ height: 7, background: 'var(--g200)', borderRadius: 3, width: '80%' }} />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Sticky bottom bar */}
-      <MobileStickyBar price="8,500 ج" ctaLabel="احجز الآن" />
-      <MobileLiveChat state="closed" />
+      <div style={{
+        width: 28, height: 28, borderRadius: '50%',
+        background: 'var(--g600)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontFamily: 'var(--mono)', fontSize: 9, color: '#fff', flexShrink: 0,
+      }}>أح</div>
     </div>
   );
 }
 
 /* ════════════════════════════════════════════════════
-   M04 — صفحة الدفع (Mobile)
+   M01 — شاشة الموضوعات (Mobile)
 ════════════════════════════════════════════════════ */
-export function M04_Payment() {
+export function M01_TopicsScreen() {
+  const topics = [
+    {
+      id: 'kadhm', title: 'كظم الغيظ', subtitle: 'فن السيطرة على النفس',
+      tag: 'أخلاق', duration: '٨ دق', accent: 'var(--g700)', icon: '🔥',
+    },
+    {
+      id: 'taawun', title: 'التعاون', subtitle: 'قوة الجماعة المؤمنة',
+      tag: 'مجتمع', duration: '١١ دق', accent: 'var(--g600)', icon: '🤝',
+    },
+    {
+      id: 'hifz', title: 'حفظ اللسان', subtitle: 'الكلمة أمانة وأثر',
+      tag: 'أخلاق', duration: '٩ دق', accent: 'var(--g500)', icon: '🔒',
+    },
+  ];
+
   return (
-    <div style={{ background: 'var(--g100)' }}>
-      <MobileNavbarUser showBack title="الدفع" />
-      <MobileStepDots total={5} active={4} />
+    <div style={{ background: 'var(--g100)', display: 'flex', flexDirection: 'column' }}>
+      <MobileStatusBar />
+      <MobileAppHeader />
 
-      {/* Order summary — collapsed accordion */}
-      <div style={{ margin: '12px 14px', background: '#fff', borderRadius: 12, border: '1.5px solid var(--g200)', overflow: 'hidden' }}>
-        <div style={{ padding: '12px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--g800)' }}>ملخص الحجز</div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)', marginTop: 2 }}>رحلة شرم الشيخ · 2 بالغ</div>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 15, fontWeight: 700, color: 'var(--g800)' }}>18,250 ج</div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)' }}>▼</div>
-          </div>
-        </div>
-        {/* Expanded rows */}
-        <div style={{ borderTop: '1px solid var(--g100)', padding: '10px 14px' }}>
-          {[['8,500 ج × 2', '17,000 ج'], ['خدمة نقل', '500 ج'], ['رسوم الخدمة', '850 ج'], ['خصم نقاط', '−100 ج']].map(([k, v], i) => (
-            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)' }}>{k}</span>
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g700)' }}>{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Scrollable content */}
+      <div className="content" style={{ background: 'var(--g100)' }}>
+        {/* Hero section */}
+        <div style={{
+          background: 'var(--g900)',
+          padding: '20px 16px 24px',
+          position: 'relative',
+          overflow: 'hidden',
+        }}>
+          {/* Decorative circles */}
+          <div style={{
+            position: 'absolute', top: -40, right: -40,
+            width: 160, height: 160, borderRadius: '50%',
+            border: '1px solid rgba(255,255,255,.05)',
+          }} />
+          <div style={{
+            position: 'absolute', top: 10, right: 10,
+            width: 100, height: 100, borderRadius: '50%',
+            border: '1px solid rgba(255,255,255,.05)',
+          }} />
 
-      {/* Loyalty toggle */}
-      <div style={{ margin: '0 14px 12px', background: '#fff', borderRadius: 12, border: '1.5px solid var(--g200)', padding: '12px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--g800)' }}>نقاط الولاء</div>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)', marginTop: 2 }}>120 نقطة = 120 ج خصم</div>
-        </div>
-        <div style={{ width: 40, height: 22, background: 'var(--g700)', borderRadius: 11, position: 'relative' }}>
-          <div style={{ width: 16, height: 16, background: '#fff', borderRadius: '50%', position: 'absolute', top: 3, right: 3 }} />
-        </div>
-      </div>
-
-      {/* Payment methods */}
-      <div style={{ margin: '0 14px', background: '#fff', borderRadius: 12, border: '1.5px solid var(--g200)', overflow: 'hidden', marginBottom: 12 }}>
-        <div style={{ padding: '12px 14px', borderBottom: '1px solid var(--g100)', fontSize: 14, fontWeight: 600, color: 'var(--g800)' }}>طريقة الدفع</div>
-        {[['💳 بطاقة ائتمان/خصم', 'Visa · Mastercard', true], ['🏦 تحويل بنكي', 'تأكيد خلال 24 ساعة', false], ['🏢 مكتب الشركة', 'حجز لمدة 48 ساعة', false]].map(([lbl, sub, active], i) => (
-          <div key={i} style={{ padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 12, borderBottom: i < 2 ? '1px solid var(--g100)' : 'none', background: active ? 'var(--g100)' : '#fff' }}>
-            <div style={{ width: 18, height: 18, borderRadius: '50%', border: `2px solid ${active ? 'var(--g700)' : 'var(--g300)'}`, boxShadow: active ? 'inset 0 0 0 4px var(--g700)' : 'none', flexShrink: 0 }} />
-            <div>
-              <div style={{ fontSize: 13, fontWeight: active ? 600 : 400, color: 'var(--g800)' }}>{lbl}</div>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g400)' }}>{sub}</div>
-            </div>
+          {/* Badge */}
+          <div style={{
+            display: 'inline-flex', alignItems: 'center', gap: 6,
+            background: 'rgba(255,255,255,.07)',
+            border: '1px solid rgba(255,255,255,.1)',
+            borderRadius: 20, padding: '4px 10px', marginBottom: 12,
+          }}>
+            <div style={{ width: 5, height: 5, borderRadius: '50%', background: 'rgba(255,255,255,.5)' }} />
+            <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'rgba(255,255,255,.6)', letterSpacing: '.06em' }}>٣ موضوعات · سلسلة تعليمية</span>
           </div>
-        ))}
-        {/* Card fields (shown when card selected) */}
-        <div style={{ padding: '12px 14px', background: 'var(--g100)', borderTop: '1px solid var(--g200)' }}>
-          {['رقم البطاقة', 'الاسم على البطاقة'].map((lbl, i) => (
-            <div key={i} style={{ marginBottom: 8 }}>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g400)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>{lbl}</div>
-              <div style={{ height: 38, background: '#fff', border: '1.5px solid var(--g300)', borderRadius: 8 }} />
-            </div>
-          ))}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            {['تاريخ الانتهاء', 'CVV'].map((lbl, i) => (
+
+          <div style={{ fontSize: 22, fontWeight: 700, color: '#fff', lineHeight: 1.35, marginBottom: 8 }}>
+            رحلة في<br />
+            <span style={{ color: 'rgba(255,255,255,.5)' }}>أخلاق الإسلام</span>
+          </div>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'rgba(255,255,255,.4)', lineHeight: 1.7, marginBottom: 18 }}>
+            اختر موضوعاً وانطلق في رحلة قصيرة مع قصص من القرآن والسنة.
+          </div>
+
+          {/* Stats row */}
+          <div style={{ display: 'flex', gap: 16 }}>
+            {[['٣', 'حلقات'], ['٢٨ دق', 'مجموع الوقت']].map(([v, l], i) => (
               <div key={i}>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g400)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 4 }}>{lbl}</div>
-                <div style={{ height: 38, background: '#fff', border: '1.5px solid var(--g300)', borderRadius: 8 }} />
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 15, fontWeight: 700, color: '#fff' }}>{v}</div>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'rgba(255,255,255,.35)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{l}</div>
               </div>
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* Security note */}
-      <div style={{ margin: '0 14px 80px', padding: '10px 12px', background: 'var(--g100)', borderRadius: 8, border: '1px solid var(--g200)', fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g500)', lineHeight: 1.5 }}>
-        🔒 مدفوعاتك محمية بتشفير SSL 256-bit
-      </div>
-
-      <MobileStickyBar price="18,250 ج" priceLabel="الإجمالي" ctaLabel="إتمام الدفع" />
-    </div>
-  );
-}
-
-/* ════════════════════════════════════════════════════
-   M05 — الوجهات السياحية (Mobile)
-════════════════════════════════════════════════════ */
-export function M05_Destinations() {
-  return (
-    <div style={{ background: 'var(--g100)' }}>
-      <MobileNavbar />
-
-      {/* Page header */}
-      <div style={{ background: '#fff', padding: '16px 14px', borderBottom: '1.5px solid var(--g200)' }}>
-        <div style={{ fontSize: 18, fontWeight: 600, color: 'var(--g800)', marginBottom: 6 }}>الوجهات السياحية</div>
-        <div style={{ overflow: 'hidden' }}>
-          <div style={{ display: 'flex', gap: 8 }}>
-            {['الكل (37)', 'ترفيهية', 'ثقافية', 'دينية', 'نايل كروز'].map((c, i) => (
-              <div key={i} style={{ flexShrink: 0, padding: '5px 10px', borderRadius: 20, border: '1.5px solid', borderColor: i === 0 ? 'var(--g800)' : 'var(--g300)', background: i === 0 ? 'var(--g800)' : '#fff', fontFamily: 'var(--mono)', fontSize: 10, color: i === 0 ? '#fff' : 'var(--g500)' }}>{c}</div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Destinations 2-col grid */}
-      <div style={{ padding: '14px' }}>
-        {/* Featured large */}
-        <div style={{ height: 140, background: 'var(--g200)', borderRadius: 12, position: 'relative', marginBottom: 10, border: '1px solid var(--g300)' }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(20,20,18,.75), transparent)', borderRadius: 12 }} />
-          <div style={{ position: 'absolute', top: 10, right: 10, background: 'var(--g700)', color: '#fff', fontFamily: 'var(--mono)', fontSize: 8, padding: '2px 8px', borderRadius: 10 }}>الأكثر طلباً</div>
-          <div style={{ position: 'absolute', bottom: 12, right: 12 }}>
-            <div style={{ fontSize: 16, fontWeight: 600, color: '#fff' }}>شرم الشيخ</div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'rgba(255,255,255,.75)' }}>12 رحلة متاحة · ترفيهية · شهر عسل</div>
-          </div>
-        </div>
-
-        {/* 2-col grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 10 }}>
-          {[['الغردقة', '8 رحلات'], ['الأقصر', '5 رحلات'], ['أسوان', '4 رحلات'], ['القاهرة', '9 رحلات'], ['الإسكندرية', '6 رحلات'], ['دهب', '5 رحلات']].map(([n, c], i) => (
-            <div key={i} style={{ height: 90, background: 'var(--g200)', borderRadius: 10, position: 'relative', border: '1px solid var(--g300)' }}>
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(20,20,18,.7), transparent)', borderRadius: 10 }} />
-              <div style={{ position: 'absolute', bottom: 8, right: 8 }}>
-                <div style={{ fontSize: 12, fontWeight: 600, color: '#fff' }}>{n}</div>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'rgba(255,255,255,.7)' }}>{c}</div>
-              </div>
-            </div>
-          ))}
         </div>
 
         {/* Section label */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '14px 0 10px' }}>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 600, color: 'var(--g600)', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>دينية</div>
-          <div style={{ flex: 1, height: 1, background: 'var(--g200)' }} />
+        <div style={{ padding: '16px 16px 8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g500)', textTransform: 'uppercase', letterSpacing: '.1em' }}>اختر موضوعاً</div>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g400)' }}>انقر للمشاهدة</div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-          {[['مكة المكرمة', '8 برامج'], ['المدينة المنورة', '6 برامج']].map(([n, c], i) => (
-            <div key={i} style={{ height: 90, background: 'var(--g200)', borderRadius: 10, position: 'relative', border: '1px solid var(--g300)' }}>
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(20,20,18,.7), transparent)', borderRadius: 10 }} />
-              <div style={{ position: 'absolute', bottom: 8, right: 8 }}>
-                <div style={{ fontSize: 12, fontWeight: 600, color: '#fff' }}>{n}</div>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'rgba(255,255,255,.7)' }}>{c}</div>
+
+        {/* Topics list */}
+        <div style={{ padding: '0 12px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {topics.map((topic, idx) => (
+            <div key={topic.id} style={{
+              background: '#fff',
+              borderRadius: 16,
+              border: `1.5px solid ${idx === 0 ? 'var(--g500)' : 'var(--g200)'}`,
+              overflow: 'hidden',
+              boxShadow: idx === 0 ? '0 4px 20px rgba(0,0,0,.08)' : 'none',
+            }}>
+              {/* Image area */}
+              <div style={{
+                height: 110,
+                background: idx === 0 ? 'var(--g200)' : 'var(--g100)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderBottom: '1px solid var(--g200)',
+                position: 'relative',
+              }}>
+                {idx === 0 && (
+                  <div style={{
+                    position: 'absolute', top: 10, left: 10,
+                    background: 'var(--g800)', color: '#fff',
+                    fontFamily: 'var(--mono)', fontSize: 8,
+                    padding: '2px 8px', borderRadius: 8,
+                  }}>مميّز</div>
+                )}
+                {/* Decorative circles */}
+                <div style={{ position: 'absolute', width: 90, height: 90, borderRadius: '50%', border: '1px solid var(--g200)' }} />
+                <div style={{ position: 'absolute', width: 64, height: 64, borderRadius: '50%', border: '1px solid var(--g300)' }} />
+                <div style={{ fontSize: 30, position: 'relative', zIndex: 2 }}>{topic.icon}</div>
+              </div>
+
+              {/* Content */}
+              <div style={{ padding: '14px 16px' }}>
+                {/* Tags */}
+                <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
+                  <div style={{
+                    padding: '2px 8px', borderRadius: 20,
+                    border: '1px solid var(--g200)', background: 'var(--g100)',
+                    fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--g500)',
+                  }}>{topic.tag}</div>
+                  <div style={{
+                    padding: '2px 8px', borderRadius: 20,
+                    border: '1px solid var(--g200)', background: 'var(--g100)',
+                    fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--g500)',
+                    display: 'flex', alignItems: 'center', gap: 3,
+                  }}>
+                    <span style={{ fontSize: 7 }}>▶</span> {topic.duration}
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div>
+                    <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--g900)', marginBottom: 2 }}>{topic.title}</div>
+                    <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--g500)' }}>{topic.subtitle}</div>
+                  </div>
+
+                  {/* CTA */}
+                  <div style={{
+                    width: 40, height: 40, borderRadius: '50%',
+                    background: idx === 0 ? 'var(--g800)' : 'var(--g200)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    flexShrink: 0,
+                  }}>
+                    <div style={{
+                      width: 0, height: 0,
+                      borderTop: '7px solid transparent',
+                      borderBottom: '7px solid transparent',
+                      borderLeft: `10px solid ${idx === 0 ? '#fff' : 'var(--g600)'}`,
+                      marginRight: -3,
+                    }} />
+                  </div>
+                </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Stats bar */}
-        <div style={{ background: 'var(--g800)', borderRadius: 12, padding: '16px 14px', marginTop: 14, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          {[['37+', 'برنامج سياحي'], ['12', 'وجهة مميزة'], ['5,000+', 'عميل سعيد'], ['10 سنوات', 'خبرة']].map(([v, l], i) => (
-            <div key={i} style={{ textAlign: 'center' }}>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 18, fontWeight: 700, color: '#fff' }}>{v}</div>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g400)' }}>{l}</div>
+        {/* Info note */}
+        <div style={{
+          margin: '0 12px 24px',
+          padding: '12px 14px',
+          background: '#fff',
+          border: '1px solid var(--g200)',
+          borderRadius: 12,
+          display: 'flex', gap: 10, alignItems: 'flex-start',
+        }}>
+          <div style={{ fontSize: 18, flexShrink: 0 }}>📖</div>
+          <div>
+            <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--g800)', marginBottom: 2 }}>الهدف من السلسلة</div>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g500)', lineHeight: 1.6 }}>
+              قصص واقعية وفيديوهات مُبسّطة — مناسبة لجميع الأعمار.
             </div>
-          ))}
+          </div>
         </div>
       </div>
 
-      <MobileFooter />
-      <MobileLiveChat state="closed" />
+      {/* Bottom nav */}
+      <div className="bnav">
+        {['الرئيسية', 'الموضوعات', 'حسابي'].map((label, i) => (
+          <div key={i} className={`bni${i === 1 ? ' on' : ''}`}>
+            <div className={`bni-bar${i === 1 ? ' on' : ''}`} />
+            <div className="bni-dot" />
+            <div className={`bni-lbl${i === 1 ? ' on' : ''}`}>{label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════════════
+   M02 — شاشة الفيديو (Mobile)
+════════════════════════════════════════════════════ */
+export function M02_VideoScreen() {
+  const chapters = [
+    { time: '0:00', title: 'المقدمة والتعريف', active: true },
+    { time: '1:45', title: 'قصة من السيرة النبوية', active: false },
+    { time: '4:10', title: 'الآيات والأحاديث', active: false },
+    { time: '6:00', title: 'كيف تطبّقها في حياتك؟', active: false },
+  ];
+
+  return (
+    <div style={{ background: 'var(--g100)', display: 'flex', flexDirection: 'column' }}>
+      <MobileStatusBar />
+      <MobileAppHeader showBack title="كظم الغيظ" />
+
+      <div className="content" style={{ background: 'var(--g100)' }}>
+        {/* VIDEO PLAYER */}
+        <div style={{
+          width: '100%',
+          aspectRatio: '16 / 9',
+          background: 'var(--g800)',
+          position: 'relative',
+          overflow: 'hidden',
+        }}>
+          {/* Gradient bg */}
+          <div style={{
+            position: 'absolute', inset: 0,
+            background: 'linear-gradient(135deg, var(--g700), var(--g900))',
+          }} />
+
+          {/* Decorative rings */}
+          <div style={{
+            position: 'absolute', top: '50%', left: '50%',
+            transform: 'translate(-50%,-50%)',
+            width: 130, height: 130, borderRadius: '50%',
+            border: '1px solid rgba(255,255,255,.06)',
+          }} />
+          <div style={{
+            position: 'absolute', top: '50%', left: '50%',
+            transform: 'translate(-50%,-50%)',
+            width: 90, height: 90, borderRadius: '50%',
+            border: '1px solid rgba(255,255,255,.08)',
+          }} />
+
+          {/* Episode label */}
+          <div style={{
+            position: 'absolute', top: 8, right: 10,
+            background: 'rgba(0,0,0,.4)',
+            border: '1px solid rgba(255,255,255,.1)',
+            borderRadius: 5,
+            padding: '3px 8px',
+            fontFamily: 'var(--mono)', fontSize: 8, color: '#fff',
+          }}>حلقة ١ من ٣</div>
+
+          {/* Play button */}
+          <div style={{
+            position: 'absolute', top: '50%', left: '50%',
+            transform: 'translate(-50%,-50%)',
+            width: 52, height: 52, borderRadius: '50%',
+            background: 'rgba(255,255,255,.9)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            boxShadow: '0 4px 20px rgba(0,0,0,.3)',
+            zIndex: 2,
+          }}>
+            <div style={{
+              width: 0, height: 0,
+              borderTop: '10px solid transparent',
+              borderBottom: '10px solid transparent',
+              borderLeft: '16px solid var(--g800)',
+              marginRight: -3,
+            }} />
+          </div>
+
+          {/* Bottom overlay */}
+          <div style={{
+            position: 'absolute', bottom: 0, left: 0, right: 0,
+            padding: '20px 12px 8px',
+            background: 'linear-gradient(to top, rgba(0,0,0,.75), transparent)',
+          }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 2 }}>كظم الغيظ</div>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'rgba(255,255,255,.6)' }}>٨ دقائق</div>
+          </div>
+        </div>
+
+        {/* Controls */}
+        <div style={{
+          background: 'var(--g900)',
+          padding: '8px 12px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
+        }}>
+          <div style={{
+            width: 30, height: 30, borderRadius: '50%',
+            background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+          }}>
+            <div style={{ width: 0, height: 0, borderTop: '6px solid transparent', borderBottom: '6px solid transparent', borderLeft: '9px solid var(--g800)', marginRight: -2 }} />
+          </div>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'rgba(255,255,255,.6)', flexShrink: 0 }}>0:22 / 8:00</div>
+          <div style={{ flex: 1, height: 3, background: 'rgba(255,255,255,.15)', borderRadius: 2, position: 'relative' }}>
+            <div style={{ width: '4.5%', height: '100%', background: '#fff', borderRadius: 2 }} />
+          </div>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'rgba(255,255,255,.5)', flexShrink: 0 }}>⛶</div>
+        </div>
+
+        {/* Title + tags */}
+        <div style={{ background: '#fff', padding: '16px 14px', borderBottom: '1px solid var(--g200)' }}>
+          <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--g900)', marginBottom: 8, lineHeight: 1.35 }}>
+            كظم الغيظ — فن السيطرة على النفس
+          </div>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
+            {['أخلاق · نفس', '٨ دقائق', 'الحلقة ١ من ٣'].map((tag, i) => (
+              <div key={i} style={{
+                padding: '3px 10px', borderRadius: 20,
+                border: '1px solid var(--g200)', background: 'var(--g100)',
+                fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g500)',
+              }}>{tag}</div>
+            ))}
+          </div>
+          <div style={{ fontFamily: 'var(--sans)', fontSize: 12, color: 'var(--g600)', lineHeight: 1.75 }}>
+            رحلة مع مفهوم كظم الغيظ في الإسلام — قصص من السيرة وآيات قرآنية كريمة.
+          </div>
+        </div>
+
+        {/* Ayah */}
+        <div style={{
+          margin: '12px 12px 0',
+          padding: '12px 14px',
+          background: 'var(--g100)',
+          border: '1.5px dashed var(--g300)',
+          borderRadius: 12,
+        }}>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--g400)', textTransform: 'uppercase', letterSpacing: '.1em', marginBottom: 6 }}>آية قرآنية</div>
+          <div style={{ fontSize: 13, color: 'var(--g800)', fontWeight: 500, lineHeight: 1.8, textAlign: 'right', direction: 'rtl' }}>
+            ﴿وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ﴾
+          </div>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g500)', marginTop: 4 }}>آل عمران · ١٣٤</div>
+        </div>
+
+        {/* Chapters */}
+        <div style={{ padding: '16px 12px 4px' }}>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g400)', textTransform: 'uppercase', letterSpacing: '.1em', marginBottom: 10 }}>فصول الفيديو</div>
+          <div style={{ background: '#fff', border: '1.5px solid var(--g200)', borderRadius: 12, overflow: 'hidden' }}>
+            {chapters.map((ch, i) => (
+              <div key={i} style={{
+                display: 'flex', alignItems: 'center', gap: 10,
+                padding: '11px 14px',
+                borderBottom: i < chapters.length - 1 ? '1px solid var(--g100)' : 'none',
+                background: ch.active ? 'var(--g100)' : '#fff',
+                borderRight: ch.active ? '3px solid var(--g700)' : '3px solid transparent',
+              }}>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g400)', width: 32, flexShrink: 0 }}>{ch.time}</div>
+                <div style={{
+                  width: 20, height: 20, borderRadius: '50%',
+                  background: ch.active ? 'var(--g800)' : 'var(--g200)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                }}>
+                  {ch.active
+                    ? <span style={{ fontSize: 7, color: '#fff' }}>▶</span>
+                    : <span style={{ fontFamily: 'var(--mono)', fontSize: 7, color: 'var(--g500)' }}>{i + 1}</span>}
+                </div>
+                <div style={{ fontSize: 11, color: ch.active ? 'var(--g800)' : 'var(--g600)', fontWeight: ch.active ? 600 : 400, flex: 1 }}>{ch.title}</div>
+                {ch.active && (
+                  <div style={{
+                    padding: '1px 6px', borderRadius: 8,
+                    background: 'var(--g800)', fontFamily: 'var(--mono)', fontSize: 7, color: '#fff',
+                  }}>الآن</div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Progress / Next episodes */}
+        <div style={{ padding: '16px 12px' }}>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g400)', textTransform: 'uppercase', letterSpacing: '.1em', marginBottom: 10 }}>تقدّمك في السلسلة</div>
+
+          {/* Progress bar */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--g500)' }}>اكتملت ١ من ٣ حلقات</div>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 9, fontWeight: 600, color: 'var(--g700)' }}>٣٣٪</div>
+          </div>
+          <div style={{ height: 4, background: 'var(--g200)', borderRadius: 2, overflow: 'hidden', marginBottom: 14 }}>
+            <div style={{ width: '33%', height: '100%', background: 'var(--g700)', borderRadius: 2 }} />
+          </div>
+
+          {/* Episode list */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {[
+              { title: 'كظم الغيظ', num: '١', status: 'current' },
+              { title: 'التعاون', num: '٢', status: 'locked' },
+              { title: 'حفظ اللسان', num: '٣', status: 'locked' },
+            ].map((ep, i) => (
+              <div key={i} style={{
+                display: 'flex', alignItems: 'center', gap: 10,
+                padding: '10px 12px', borderRadius: 10,
+                border: `1.5px solid ${ep.status === 'current' ? 'var(--g700)' : 'var(--g200)'}`,
+                background: ep.status === 'current' ? 'var(--g800)' : '#fff',
+              }}>
+                <div style={{
+                  width: 22, height: 22, borderRadius: '50%', flexShrink: 0,
+                  background: ep.status === 'current' ? 'rgba(255,255,255,.15)' : 'var(--g200)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontFamily: 'var(--mono)', fontSize: 9,
+                  color: ep.status === 'current' ? '#fff' : 'var(--g500)',
+                }}>{ep.num}</div>
+                <div style={{
+                  fontSize: 12, flex: 1, fontWeight: 500,
+                  color: ep.status === 'current' ? '#fff' : 'var(--g600)',
+                }}>{ep.title}</div>
+                <div style={{
+                  fontFamily: 'var(--mono)', fontSize: 9,
+                  color: ep.status === 'current' ? 'rgba(255,255,255,.5)' : 'var(--g400)',
+                }}>
+                  {ep.status === 'current' ? '▶ تشاهد' : '🔒'}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Hadith card */}
+        <div style={{
+          margin: '0 12px 24px',
+          padding: '14px',
+          background: 'var(--g900)',
+          borderRadius: 14,
+          textAlign: 'right',
+        }}>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'rgba(255,255,255,.3)', letterSpacing: '.08em', marginBottom: 8 }}>الحديث النبوي الشريف</div>
+          <div style={{ fontSize: 12, color: 'rgba(255,255,255,.8)', lineHeight: 1.8, direction: 'rtl' }}>
+            «لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الغَضَبِ»
+          </div>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'rgba(255,255,255,.3)', marginTop: 6 }}>رواه البخاري ومسلم</div>
+        </div>
+      </div>
+
+      {/* Bottom nav */}
+      <div className="bnav">
+        {['الرئيسية', 'الموضوعات', 'حسابي'].map((label, i) => (
+          <div key={i} className={`bni${i === 1 ? ' on' : ''}`}>
+            <div className={`bni-bar${i === 1 ? ' on' : ''}`} />
+            <div className="bni-dot" />
+            <div className={`bni-lbl${i === 1 ? ' on' : ''}`}>{label}</div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
