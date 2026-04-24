@@ -1,15 +1,10 @@
 import React from 'react';
-export default function Phone({ children }) {
+import StatusBar from './StatusBar';
+
+export default function Phone({ children, showStatusBar = true }) {
   return (
     <div className="phone">
-      <div className="sb">
-        <div className="sb-time">9:41</div>
-        <div className="sb-icons">
-          <div className="sb-dot sm"></div>
-          <div className="sb-dot sm"></div>
-          <div className="sb-dot"></div>
-        </div>
-      </div>
+      {showStatusBar && <StatusBar />}
       {children}
     </div>
   );

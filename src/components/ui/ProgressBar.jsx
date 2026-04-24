@@ -1,5 +1,6 @@
 import React from 'react';
-export default function ProgressBar({ step, total }) {
+
+export default function ProgressBar({ step, total = 4 }) {
   return (
     <div className="prog-wrap">
       <div className="prog-top">

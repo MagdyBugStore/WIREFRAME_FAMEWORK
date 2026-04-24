@@ -1,206 +1,62 @@
-import React from 'react';
-import '../src/styles/index.css';
+import React from "react";
+import "../src/styles/index.css";
 
+import BoardLayout from "./components/board/BoardLayout";
+import BoardGroup from "./components/board/BoardGroup";
+import BoardItem from "./components/board/BoardItem";
+
+// ── Desktop screens (Only active ones) ──
+import W01_HomePage from "./screens/user/W01_HomePage";
+import W02_SearchResults from "./screens/user/W02_SearchResults";
+import W03_TourDetail from "./screens/user/W03_TourDetail";
+
+// ── Mobile screens (Only active ones) ──
 import {
-  BoardLayout,
-  Button,
-  Column,
-  Content,
-  Divider,
-  FCard,
-  Field,
-  Label,
-  Phone,
-  ProgressBar,
-  Row,
-  ScreenGrid,
-  ScreenTile,
-  Section,
-  SkeletonBlock,
-  SkeletonLine,
-  Spacer,
-  Text,
-  TopNav,
-  BottomNav,
-  Stack,
-  Positioned,
-  Box,
-  WebApp,
-} from './lib';
-
-function DemoWidgets() {
-  return (
-    <Phone>
-      <TopNav title="Widgets" />
-      <ProgressBar step={2} total={4} />
-      <Content>
-        <Column style={{ padding: 20, gap: 14 }}>
-          <Box>
-            <Label>Label</Label>
-            <Field>Field</Field>
-          </Box>
-          <Box>
-            <Label>Dropdown</Label>
-            <Field as="select" defaultValue="a">
-              <option value="a">Option A</option>
-              <option value="b">Option B</option>
-            </Field>
-          </Box>
-          <Divider />
-          <Row justify="between">
-            <Button variant="ghost">Ghost</Button>
-            <Button variant="danger">Danger</Button>
-            <Button>CTA</Button>
-          </Row>
-        </Column>
-      </Content>
-    </Phone>
-  );
-}
-
-function DemoLayout() {
-  return (
-    <Phone>
-      <TopNav title="Layout" right={<Icon />} />
-      <Content>
-        <Column style={{ padding: 20, gap: 12 }}>
-          <Text className="text-[10px] text-[var(--g500)]" style={{ fontFamily: 'var(--mono)' }}>
-            Mobile layout primitives (Phone / TopNav / Content / BottomNav)
-          </Text>
-          <FCard name="Card" price="150" rating="4.8" address="Address" format="5×5" />
-          <FCard name="Card" price="200" rating="4.5" address="Address" format="6×6" />
-          <Spacer size={20} />
-        </Column>
-      </Content>
-      <BottomNav variant="player" activeIndex={1} />
-    </Phone>
-  );
-}
-
-function DemoStack() {
-  return (
-    <Phone>
-      <TopNav title="Stack" />
-      <Content>
-        <Column style={{ padding: 20, gap: 12 }}>
-          <Stack className="w-full h-[140px] bg-white border border-[var(--g200)] rounded-[var(--rmd)] overflow-hidden">
-            <Positioned top={12} style={{ insetInlineStart: 12 }}>
-              <Box className="px-[10px] py-[6px] rounded-[8px] bg-[var(--g800)] text-white text-[10px]" style={{ fontFamily: 'var(--mono)' }}>
-                Badge
-              </Box>
-            </Positioned>
-            <Positioned bottom={12} style={{ insetInlineEnd: 12 }}>
-              <Button variant="ghost" className="text-[11px]">
-                Action
-              </Button>
-            </Positioned>
-          </Stack>
-        </Column>
-      </Content>
-    </Phone>
-  );
-}
-
-function DemoSkeletons() {
-  return (
-    <Phone>
-      <TopNav title="Skeletons" />
-      <Content>
-        <Column style={{ padding: 20, gap: 10 }}>
-          <SkeletonLine style={{ width: '62%' }} />
-          <SkeletonLine style={{ width: '86%' }} />
-          <SkeletonBlock className="h-[90px] rounded-[var(--rmd)]" />
-          <SkeletonLine style={{ width: '48%' }} />
-          <SkeletonLine style={{ width: '72%' }} />
-        </Column>
-      </Content>
-    </Phone>
-  );
-}
-
-function DemoWebDashboard() {
-  return (
-    <WebApp className="wf-web-sample">
-      <div className="wf-web-top">
-        <div className="wf-web-brand">Wireframe Web</div>
-        <div className="wf-web-actions">
-          <div className="wf-web-chip"></div>
-          <div className="wf-web-chip"></div>
-        </div>
-      </div>
-
-      <div className="wf-web-shell">
-        <div className="wf-web-sidebar">
-          <div className="wf-web-sideitem on"></div>
-          <div className="wf-web-sideitem"></div>
-          <div className="wf-web-sideitem"></div>
-          <div className="wf-web-sideitem"></div>
-        </div>
-
-        <div className="wf-web-main">
-          <div className="wf-web-hero">
-            <div className="wf-web-hero-title"></div>
-            <div className="wf-web-hero-sub"></div>
-          </div>
-
-          <div className="wf-web-cards">
-            <div className="wf-web-card"></div>
-            <div className="wf-web-card"></div>
-            <div className="wf-web-card"></div>
-            <div className="wf-web-card"></div>
-            <div className="wf-web-card"></div>
-            <div className="wf-web-card"></div>
-          </div>
-        </div>
-
-        <div className="wf-web-aside">
-          <div className="wf-web-panel"></div>
-          <div className="wf-web-panel"></div>
-        </div>
-      </div>
-    </WebApp>
-  );
-}
-
-function Icon() {
-  return (
-    <span
-      className="inline-flex items-center justify-center w-[32px] h-[32px] rounded-[10px] border border-[var(--g200)] bg-white text-[12px]"
-      style={{ fontFamily: 'var(--mono)' }}
-      
-    >
-      i
-    </span>
-  );
-}
+  M01_HomePage,
+  M02_SearchResults,
+  M03_TourDetail,
+} from "./screens/mobile/M_HardScreens";
 
 export default function App() {
+  // تحديث الأرقام لتعكس الوضع الحالي
+  const userScreens = 3; 
+  const totalScreens = userScreens;
+  const totalViews = totalScreens * 2; // Desktop + Mobile
+
   return (
     <BoardLayout>
-      <Section title="Wireframe Framework Demo" subtitle="Gallery">
-        <ScreenGrid>
-          <ScreenTile id="D01" name="Widgets">
-            <DemoWidgets />
-          </ScreenTile>
-          <ScreenTile id="D02" name="Layout">
-            <DemoLayout />
-          </ScreenTile>
-          <ScreenTile id="D03" name="Stack/Positioned">
-            <DemoStack />
-          </ScreenTile>
-          <ScreenTile id="D04" name="Skeletons">
-            <DemoSkeletons />
-          </ScreenTile>
-        </ScreenGrid>
-      </Section>
+      <BoardGroup 
+        title="صعب" 
+        count={userScreens} 
+        subtitle={`${userScreens} Screens · Desktop + Mobile`}
+      >
+        <BoardItem
+          id="W01"
+          name="الصفحة الرئيسية"
+          url="el-eman.com/"
+          mobile={<M01_HomePage />}
+        >
+          <W01_HomePage />
+        </BoardItem>
 
-      <Section title="Web App Examples" subtitle="Desktop / Tablet / Mobile">
-        <ScreenGrid>
-          <ScreenTile id="W01" name="Dashboard" type="web">
-            <DemoWebDashboard />
-          </ScreenTile>
-        </ScreenGrid>
-      </Section>
+        <BoardItem
+          id="W02"
+          name="البحث ونتائج البحث"
+          url="el-eman.com/search"
+          mobile={<M02_SearchResults />}
+        >
+          <W02_SearchResults />
+        </BoardItem>
+
+        <BoardItem
+          id="W03"
+          name="تفاصيل الرحلة"
+          url="el-eman.com/tours/sharm"
+          mobile={<M03_TourDetail />}
+        >
+          <W03_TourDetail />
+        </BoardItem>
+      </BoardGroup>
     </BoardLayout>
   );
 }
